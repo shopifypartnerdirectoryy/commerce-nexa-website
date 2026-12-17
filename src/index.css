@@ -68,10 +68,19 @@ select {
   letter-spacing: 0.08em;
   color: #fff;
 }
-.brand img {
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 43px;
   width: 43px;
   height: 43px;
-  object-fit: contain;
+  border: 1px solid rgba(31, 151, 255, 0.48);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(0, 115, 255, 0.2), rgba(0, 203, 180, 0.12));
+  color: #20b9ff;
+  font: 900 17px/1 Manrope, sans-serif;
+  letter-spacing: -0.12em;
+  text-shadow: 0 0 18px rgba(0, 166, 255, 0.45);
 }
 .brand > span {
   display: flex;
