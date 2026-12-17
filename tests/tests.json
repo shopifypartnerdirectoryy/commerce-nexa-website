@@ -1,0 +1,76 @@
+[
+  {
+    "name": "Navigate the service and pricing pages",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "six-page hash navigation",
+      "service detail route",
+      "visible package pricing",
+      "primary booking navigation"
+    ],
+    "description": "Verifies the main navigation opens service and pricing information and exposes the booking path.",
+    "steps": [
+      "Open the homepage",
+      "Navigate to Services",
+      "Navigate to Pricing",
+      "Confirm Starter, Standard and Premium prices are visible",
+      "Open Book a Call"
+    ],
+    "expected": "The Services, Pricing and Book a Call pages render through the navigation, and the published package prices are visible."
+  },
+  {
+    "name": "Submit a valid event inquiry on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "mobile navigation",
+      "contact form validation",
+      "WhatsApp inquiry handoff",
+      "visible form feedback"
+    ],
+    "description": "Verifies a complete inquiry validates and opens a prefilled WhatsApp message rather than silently discarding the details.",
+    "steps": [
+      "Open Book a Call",
+      "Enter a full name, valid email and event details",
+      "Submit the inquiry form",
+      "Inspect the visible confirmation guidance"
+    ],
+    "expected": "The form opens WhatsApp with the entered event details prefilled and explains that the user must press Send in WhatsApp."
+  },
+  {
+    "name": "Expand FAQ and use direct booking links",
+    "viewport": "desktop",
+    "covers": [
+      "FAQ accordion interaction",
+      "Calendly consultation link",
+      "WhatsApp booking links",
+      "social profile links"
+    ],
+    "description": "Verifies the FAQ can be expanded and the consultation and direct contact paths are available.",
+    "steps": [
+      "Open the homepage FAQ section",
+      "Expand a question",
+      "Open Book a Call",
+      "Use the Calendly link and inspect the WhatsApp contact option"
+    ],
+    "expected": "The selected FAQ answer is visible, Calendly opens the supplied booking page, and WhatsApp contact is available."
+  },
+  {
+    "name": "Review pricing limits and event commitment terms",
+    "viewport": "mobile",
+    "covers": [
+      "responsive pricing cards",
+      "attendee and duration limits",
+      "pricing notes",
+      "event delivery guarantee exclusions"
+    ],
+    "description": "Verifies package details and important service conditions remain readable on a mobile viewport.",
+    "steps": [
+      "Open Pricing on a mobile viewport",
+      "Review all four packages",
+      "Read the pricing notes",
+      "Open the homepage commitment section"
+    ],
+    "expected": "All package prices, billing periods, attendee and duration limits, booking conditions and guarantee exclusions are readable."
+  }
+]
