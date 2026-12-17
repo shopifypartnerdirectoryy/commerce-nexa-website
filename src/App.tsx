@@ -313,10 +313,7 @@ function App() {
       onClick={() => go('home')}
       aria-label="Commerce Nexa home"
     >
-      <img
-        src="/resources/commerce-nexa-logo.png"
-        alt="Commerce Nexa C and N logo"
-      />
+      <span className="brand-mark" aria-hidden="true">CN</span>
       <span>
         COMMERCE<span className="brand-accent">NEXA</span>
         <small>WE RUN YOUR ZOOM MEETINGS FOR YOU</small>
