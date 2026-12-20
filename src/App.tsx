@@ -102,6 +102,19 @@ const services = [
   },
   {
     n: '04',
+    title: 'Live Session Support',
+    price: 'Discuss your event',
+    desc: 'Practical live technical support during online meetings, webinars and virtual events, helping hosts manage issues as sessions happen.',
+    icon: Headphones,
+    points: [
+      'Live technical assistance during events',
+      'Audio, video and screen-share troubleshooting',
+      'Presenter and participant support',
+      'Session monitoring and issue coordination',
+    ],
+  },
+  {
+    n: '05',
     title: 'Webinar Setup & Management',
     price: 'From $150',
     desc: 'Turn ordinary online presentations into professionally coordinated and interactive experiences.',
@@ -736,6 +749,19 @@ function App() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+      <section className="section section-alt">
+        <div className="container">
+          <SectionTitle
+            tag="WHO WE HELP"
+            title="Zoom and webinar support for the people running important online events."
+            desc="We support businesses, organizations and event hosts who need reliable meeting setup, participant coordination, webinar management and live technical assistance."
+          />
+          <div className="body-copy">
+            <p>Whether you are hosting a team meeting, an online presentation, a training session or a webinar, Commerce Nexa helps keep the session organized so you can focus on your audience and your message.</p>
+            <p><a href="#/services" onClick={() => go('services')}>Explore our Zoom meeting and webinar support services</a> or <a href="#/book-a-call" onClick={() => go('book-a-call')}>contact Commerce Nexa to discuss your event</a>.</p>
           </div>
         </div>
       </section>
