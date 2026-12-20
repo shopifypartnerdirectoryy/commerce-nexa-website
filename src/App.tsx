@@ -65,7 +65,7 @@ const services = [
     n: '01',
     title: 'Zoom Meeting Management',
     price: 'From $50',
-    desc: 'Professional management for everyday meetings, coaching calls, team sessions and online gatherings.',
+    desc: 'Professional Zoom meeting setup, hosting and live operational support for business meetings, team sessions, coaching calls and online gatherings.',
     icon: Video,
     points: [
       'Meeting setup and configuration',
@@ -102,7 +102,7 @@ const services = [
   },
   {
     n: '04',
-    title: 'Webinar Production & Engagement',
+    title: 'Webinar Setup & Management',
     price: 'From $150',
     desc: 'Turn ordinary online presentations into professionally coordinated and interactive experiences.',
     icon: Radio,
@@ -286,6 +286,68 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
     setMenuOpen(false);
   }, [route]);
+  useEffect(() => {
+    const pageMeta: Record<string, { title: string; description: string }> = {
+      home: {
+        title: 'Commerce Nexa | Professional Zoom Meeting & Webinar Support',
+        description: 'Commerce Nexa helps businesses, organizations and event hosts run seamless Zoom meetings and webinars with professional setup, hosting and live support.',
+      },
+      services: {
+        title: 'Zoom Meeting & Webinar Support Services | Commerce Nexa',
+        description: 'Explore Zoom meeting setup and hosting, participant management, live session support, webinar management and technical event support.',
+      },
+      pricing: {
+        title: 'Zoom Meeting & Webinar Support Pricing | Commerce Nexa',
+        description: 'Review Commerce Nexa packages for professional Zoom meeting management, participant support and webinar production. Prices in USD.',
+      },
+      'how-it-works': {
+        title: 'How Our Zoom Meeting Support Works | Commerce Nexa',
+        description: 'See how Commerce Nexa prepares, manages and supports your online meeting or webinar, from booking and rehearsal to live delivery.',
+      },
+      about: {
+        title: 'About Commerce Nexa | Zoom & Webinar Specialists',
+        description: 'Learn how Commerce Nexa supports businesses, organizations and event hosts with organized Zoom meetings and professionally managed webinars.',
+      },
+      'book-a-call': {
+        title: 'Book Zoom Meeting & Webinar Support | Commerce Nexa',
+        description: 'Contact Commerce Nexa to discuss Zoom meeting hosting, webinar setup, participant management and live technical support for your event.',
+      },
+    };
+    const meta = pageMeta[route] || pageMeta.home;
+    const canonical = 'https://commercenexa.com/';
+    document.title = meta.title;
+    const setMeta = (selector: string, attribute: string, value: string, create: () => HTMLElement) => {
+      let element = document.head.querySelector(selector) as HTMLElement | null;
+      if (!element) {
+        element = create();
+        document.head.appendChild(element);
+      }
+      element.setAttribute(attribute, value);
+    };
+    setMeta('meta[name="description"]', 'content', meta.description, () => {
+      const el = document.createElement('meta'); el.setAttribute('name', 'description'); return el;
+    });
+    setMeta('link[rel="canonical"]', 'href', canonical, () => {
+      const el = document.createElement('link'); el.setAttribute('rel', 'canonical'); return el;
+    });
+    const og = [
+      ['og:title', meta.title], ['og:description', meta.description],
+      ['og:type', 'website'], ['og:url', canonical],
+      ['og:site_name', 'Commerce Nexa'],
+      ['og:image', 'https://commercenexa.com/og-commerce-nexa.svg'],
+    ];
+    og.forEach(([property, content]) => setMeta(`meta[property="${property}"]`, 'content', content, () => {
+      const el = document.createElement('meta'); el.setAttribute('property', property); return el;
+    }));
+    const twitter = [
+      ['twitter:card', 'summary_large_image'], ['twitter:title', meta.title],
+      ['twitter:description', meta.description],
+      ['twitter:image', 'https://commercenexa.com/og-commerce-nexa.svg'],
+    ];
+    twitter.forEach(([name, content]) => setMeta(`meta[name="${name}"]`, 'content', content, () => {
+      const el = document.createElement('meta'); el.setAttribute('name', name); return el;
+    }));
+  }, [route]);
   const go = (path: string) => {
     window.location.hash = '/' + path;
     setMenuOpen(false);
@@ -378,9 +440,8 @@ function App() {
           <div className="footer-brand">
             <Logo />
             <p>
-              Professional Zoom meeting management, virtual assistance,
-              participant coordination and webinar production for businesses,
-              coaches and event organizers worldwide.
+              Professional Zoom meeting management and webinar support for
+              businesses, organizations and event hosts worldwide.
             </p>
             <a className="footer-mail" href="mailto:hello@commercenexa.com">
               <Mail size={15} /> hello@commercenexa.com
@@ -494,13 +555,14 @@ function App() {
           <div className="hero-copy">
             <Eyebrow>PROFESSIONAL ZOOM MANAGEMENT & WEBINAR PRODUCTION</Eyebrow>
             <h1>
-              We run your Zoom meetings for you —{' '}
-              <span>so you can focus on your content.</span>
+              Professional Zoom Meeting Management & Webinar Support
             </h1>
             <p>
-              From meeting setup and speaker coordination to participant
-              management and live webinar production, Commerce Nexa takes care
-              of everything behind your online events.
+              Commerce Nexa helps businesses, organizations and event hosts run
+              seamless online meetings and webinars with professional Zoom
+              meeting setup and hosting, participant management, live session
+              support, webinar setup and management, and technical support
+              throughout live events.
             </p>
             <p className="hero-emphasis">
               You focus on presenting. We handle the production.
@@ -1006,12 +1068,13 @@ function App() {
             </p>
             <p>
               Our purpose is simple: to take the operational pressure away from
-              hosts, presenters, coaches, educators and businesses so they can
-              concentrate on their audience and their message.
+              businesses, organizations and event hosts so they can concentrate
+              on their audience and their message.
             </p>
             <p>
-              We combine meeting management, virtual assistance, participant
-              coordination and webinar production into one flexible service.
+              We combine Zoom meeting management, participant coordination,
+              live session support and webinar production into flexible event
+              support services.
               Whether you are hosting a small coaching session or a large online
               event, Commerce Nexa is here to help you deliver a more organized
               experience.
