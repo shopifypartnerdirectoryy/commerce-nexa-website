@@ -117,7 +117,7 @@ const services = [
     n: '05',
     title: 'Webinar Setup & Management',
     price: 'From $150',
-    desc: 'Turn ordinary online presentations into professionally coordinated and interactive experiences.',
+    desc: 'Complete webinar solutions, including webinar setup, management and production support for professionally coordinated, interactive online events.',
     icon: Radio,
     points: [
       'Run-of-show and event preparation',
