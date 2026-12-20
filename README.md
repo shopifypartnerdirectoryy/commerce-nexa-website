@@ -39,3 +39,11 @@ The public website frontend does not call the AppDeploy backend routes. The AppD
 
 ## Brand asset required
 The frontend expects the official logo at `public/resources/commerce-nexa-logo.png`. Add the original PNG at this exact path before deploying to production. The AppDeploy resource itself is not automatically copied when exporting source to GitHub.
+
+
+## SEO
+- Canonical production origin: https://commercenexa.com/
+- Hash-based in-app sections retain their existing URLs; the homepage is the only independently crawlable URL in the sitemap.
+- Root metadata, social cards, Organization, WebSite, Service and visible FAQ structured data are defined in index.html.
+- Client-side route metadata updates titles and descriptions when visitors navigate between existing hash routes.
+- robots.txt and sitemap.xml are served from the public root.
