@@ -68,6 +68,15 @@ select {
   letter-spacing: 0.08em;
   color: #fff;
 }
+.brand-logo {
+  display: block;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+}
 .brand-mark {
   display: grid;
   place-items: center;
