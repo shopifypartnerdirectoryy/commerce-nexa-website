@@ -769,7 +769,7 @@ function App() {
           />
           <div className="body-copy">
             <p>Whether you are hosting a team meeting, an online presentation, a training session or a webinar, Commerce Nexa helps keep the session organized so you can focus on your audience and your message.</p>
-            <p><a href="#/services" onClick={() => go('services')}>Explore our Zoom meeting and webinar support services</a> or <a href="/book-a-call/" onClick={() => go('book-a-call')}>contact Commerce Nexa to discuss your event</a>.</p>
+            <p><a href="/services/" onClick={() => go('services')}>Explore our Zoom meeting and webinar support services</a> or <a href="/book-a-call/" onClick={() => go('book-a-call')}>contact Commerce Nexa to discuss your event</a>.</p>
           </div>
         </div>
       </section>
