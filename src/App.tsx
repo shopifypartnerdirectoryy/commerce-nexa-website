@@ -464,8 +464,8 @@ function App() {
               Professional Zoom meeting management and webinar support for
               businesses, organizations and event hosts worldwide.
             </p>
-            <a className="footer-mail" href="mailto:hello@commercenexa.com">
-              <Mail size={15} /> hello@commercenexa.com
+            <a className="footer-mail" href="mailto:info@commercenexa.com">
+              <Mail size={15} /> info@commercenexa.com
             </a>
           </div>
           <div>
@@ -478,7 +478,7 @@ function App() {
           </div>          <div>
             <h4>Get in touch</h4>
             <a href="https://wa.me/17783000935">+1 (778) 300-0935</a>
-            <a href="mailto:hello@commercenexa.com">hello@commercenexa.com</a>
+            <a href="mailto:info@commercenexa.com">info@commercenexa.com</a>
             <a href="mailto:support@commercenexa.com">
               support@commercenexa.com
             </a>
@@ -496,10 +496,10 @@ function App() {
         <div className="footer-bottom">
           <span>© 2026 Commerce Nexa. All rights reserved.</span>
           <div>
-            <a href="mailto:hello@commercenexa.com?subject=Privacy%20Policy%20Request">
+            <a href="mailto:info@commercenexa.com?subject=Privacy%20Policy%20Request">
               Privacy Policy
             </a>
-            <a href="mailto:hello@commercenexa.com?subject=Terms%20of%20Service%20Request">
+            <a href="mailto:info@commercenexa.com?subject=Terms%20of%20Service%20Request">
               Terms of Service
             </a>
           </div>
@@ -1186,11 +1186,11 @@ function App() {
               </p>
               <a
                 className="btn"
-                href="https://calendly.com/thecommercenexa/30min"
+                href="https://wa.me/17783000935?text=Hi%20Commerce%20Nexa%2C%20I%27d%20like%20to%20schedule%20a%20consultation."
                 target="_blank"
                 rel="noreferrer"
               >
-                Open Calendly <ArrowUpRight size={16} />
+                Request a consultation <ArrowUpRight size={16} />
               </a>
             </div>
             <div className="booking-card subtle">
