@@ -275,7 +275,7 @@ const nav = [
 
 function App() {
   const [route, setRoute] = useState(
-    () => window.location.hash.replace('#/', '') || 'home'
+    () => window.location.pathname.replace(/^\/+|\/+$/g, '') || window.location.hash.replace('#/', '') || 'home'
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -291,9 +291,13 @@ function App() {
   const [formError, setFormError] = useState('');
   useEffect(() => {
     const update = () =>
-      setRoute(window.location.hash.replace('#/', '') || 'home');
+      setRoute(window.location.pathname.replace(/^\/+|\/+$/g, '') || window.location.hash.replace('#/', '') || 'home');
+    window.addEventListener('popstate', update);
     window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
+    return () => {
+      window.removeEventListener('popstate', update);
+      window.removeEventListener('hashchange', update);
+    };
   }, []);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -327,7 +331,7 @@ function App() {
       },
     };
     const meta = pageMeta[route] || pageMeta.home;
-    const canonical = 'https://commercenexa.com/';
+    const canonical = `https://commercenexa.com/${route === 'home' ? '' : `${route}/`}`;
     document.title = meta.title;
     const setMeta = (selector: string, attribute: string, value: string, create: () => HTMLElement) => {
       let element = document.head.querySelector(selector) as HTMLElement | null;
@@ -362,7 +366,11 @@ function App() {
     }));
   }, [route]);
   const go = (path: string) => {
-    window.location.hash = '/' + path;
+    const destination = path === 'home' ? '/' : `/${path}/`;
+    if (window.location.pathname !== destination) {
+      window.history.pushState({}, '', destination);
+    }
+    setRoute(path);
     setMenuOpen(false);
   };
   const submitInquiry = (e: React.FormEvent) => {
@@ -384,7 +392,7 @@ function App() {
   const Logo = () => (
     <a
       className="brand"
-      href="#/home"
+      href="/"
       onClick={() => go('home')}
       aria-label="Commerce Nexa home"
     >
@@ -406,7 +414,7 @@ function App() {
   }) => (
     <a
       className={secondary ? 'btn btn-outline' : 'btn'}
-      href={'#/' + to}
+      href={to === 'home' ? '/' : `/${to}/`}
       onClick={() => go(to)}
     >
       {children}
@@ -422,7 +430,7 @@ function App() {
             <a
               key={path}
               className={route === path ? 'active' : ''}
-              href={'#/' + path}
+              href={path === 'home' ? '/' : `/${path}/`}
               onClick={() => go(path)}
             >
               {label}
@@ -430,7 +438,7 @@ function App() {
           ))}
           <a
             className="btn nav-cta"
-            href="#/book-a-call"
+            href="/book-a-call/"
             onClick={() => go('book-a-call')}
           >
             Book your producer <ArrowUpRight size={15} />
@@ -463,7 +471,7 @@ function App() {
           <div>
             <h4>Explore</h4>
             {nav.map(([l, p]) => (
-              <a key={p} href={'#/' + p} onClick={() => go(p)}>
+              <a key={p} href={p === 'home' ? '/' : `/${p}/`} onClick={() => go(p)}>
                 {l}
               </a>
             ))}
@@ -743,7 +751,7 @@ function App() {
                 </ul>
                 <div className="service-bottom">
                   <b>{s.price}</b>
-                  <a href="#/services" onClick={() => go('services')}>
+                  <a href="/services/" onClick={() => go('services')}>
                     Explore service <ArrowUpRight size={14} />
                   </a>
                 </div>
@@ -761,7 +769,7 @@ function App() {
           />
           <div className="body-copy">
             <p>Whether you are hosting a team meeting, an online presentation, a training session or a webinar, Commerce Nexa helps keep the session organized so you can focus on your audience and your message.</p>
-            <p><a href="#/services" onClick={() => go('services')}>Explore our Zoom meeting and webinar support services</a> or <a href="#/book-a-call" onClick={() => go('book-a-call')}>contact Commerce Nexa to discuss your event</a>.</p>
+            <p><a href="#/services" onClick={() => go('services')}>Explore our Zoom meeting and webinar support services</a> or <a href="/book-a-call/" onClick={() => go('book-a-call')}>contact Commerce Nexa to discuss your event</a>.</p>
           </div>
         </div>
       </section>
@@ -956,7 +964,7 @@ function App() {
     <>
       <PageHero
         eyebrow="OUR SERVICES"
-        title="One agency. Four essential Zoom services."
+        title="One agency. Five essential Zoom services."
         desc="Meeting operations, administrative support, participant coordination and professional production — distinct capabilities that work together."
       />
       <section className="section">
@@ -1247,8 +1255,8 @@ function App() {
                     'Zoom Meeting Management',
                     'Zoom Virtual Assistant',
                     'Participant & Audience Management',
-                    'Audience Engagement & Webinar Production',
-                    'Complete Webinar Production',
+                    'Live Session Support',
+                    'Webinar Setup & Management',
                     'Not Sure Yet',
                   ].map(x => (
                     <option key={x}>{x}</option>
