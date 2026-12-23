@@ -331,7 +331,7 @@ function App() {
       },
     };
     const meta = pageMeta[route] || pageMeta.home;
-    const canonical = `https://commercenexa.com/${route === 'home' ? '' : `${route}/`}`;
+    const canonical = `https://www.commercenexa.com/${route === 'home' ? '' : `${route}/`}`;
     document.title = meta.title;
     const setMeta = (selector: string, attribute: string, value: string, create: () => HTMLElement) => {
       let element = document.head.querySelector(selector) as HTMLElement | null;
@@ -351,7 +351,7 @@ function App() {
       ['og:title', meta.title], ['og:description', meta.description],
       ['og:type', 'website'], ['og:url', canonical],
       ['og:site_name', 'Commerce Nexa'],
-      ['og:image', 'https://commercenexa.com/og-commerce-nexa.svg'],
+      ['og:image', 'https://www.commercenexa.com/og-commerce-nexa.svg'],
     ];
     og.forEach(([property, content]) => setMeta(`meta[property="${property}"]`, 'content', content, () => {
       const el = document.createElement('meta'); el.setAttribute('property', property); return el;
@@ -359,7 +359,7 @@ function App() {
     const twitter = [
       ['twitter:card', 'summary_large_image'], ['twitter:title', meta.title],
       ['twitter:description', meta.description],
-      ['twitter:image', 'https://commercenexa.com/og-commerce-nexa.svg'],
+      ['twitter:image', 'https://www.commercenexa.com/og-commerce-nexa.svg'],
     ];
     twitter.forEach(([name, content]) => setMeta(`meta[name="${name}"]`, 'content', content, () => {
       const el = document.createElement('meta'); el.setAttribute('name', name); return el;
