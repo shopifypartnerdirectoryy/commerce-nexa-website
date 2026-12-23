@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://commercenexa.com/sitemap.xml
+Sitemap: https://www.commercenexa.com/sitemap.xml
